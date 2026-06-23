@@ -1,9 +1,8 @@
 import json
+import os
 from anthropic import Anthropic
-from dotenv import load_dotenv
 
-load_dotenv()
-client = Anthropic()
+client = Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
 
 SYSTEM_PROMPT = """You are an emergency medicine specialist.
 Your ONLY job is to scan symptoms for life-threatening red flags.

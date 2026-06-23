@@ -1,5 +1,2 @@
 anthropic
 python-dotenv
-streamlit
-langchain
-langgraph

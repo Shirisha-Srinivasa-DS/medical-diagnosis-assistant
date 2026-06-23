@@ -1,9 +1,8 @@
 import json
+import os
 from anthropic import Anthropic
-from dotenv import load_dotenv
 
-load_dotenv()
-client = Anthropic()
+client = Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
 
 SYSTEM_PROMPT = """You are a clinical pharmacology specialist.
 Analyze the given medications for potential interactions and return ONLY a JSON object.
@@ -35,7 +34,6 @@ def check_drug_interactions(medications: list) -> dict:
         }
 
     med_list = ", ".join(medications)
-
     response = client.messages.create(
         model="claude-sonnet-4-6",
         max_tokens=1024,
